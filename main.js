@@ -71,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 const GADS_ID = "AW-18573085101";
 const CONV_WHATSAPP = "oagoCKKw08IdEK2Tq5hF"; // conversão "Clique no WhatsApp"
 const CONV_TELEFONE = "knH0CKWw08IdEK2Tq5hF"; // conversão "Clique no telefone"
+const GA4_ID = "G-TTL7SCL54M";   // Google Analytics 4
 
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
@@ -82,6 +83,7 @@ if (GADS_ID) {
   document.head.appendChild(s);
   gtag("js", new Date());
   gtag("config", GADS_ID);
+  if (GA4_ID) gtag("config", GA4_ID);
 
   const conversao = (rotulo) => {
     if (rotulo) gtag("event", "conversion", { send_to: GADS_ID + "/" + rotulo });
