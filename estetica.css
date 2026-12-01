@@ -1,0 +1,110 @@
+/* ==========================================================
+   Página Estética facial — complementa o style.css
+   Usa a mesma paleta: creme, pêssego, dourado e grafite
+   ========================================================== */
+
+.nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ---------- Hero ---------- */
+.hero-facial { min-height: 640px; }
+.hero-facial .hero-bg { object-position: center 30%; }
+.hero-facial .hero-overlay { background: linear-gradient(90deg, rgba(0, 0, 0, .68) 0%, rgba(0, 0, 0, .45) 55%, rgba(0, 0, 0, .25) 100%); }
+.hero-facial h1 { max-width: 640px; }
+.hero-facial p { max-width: 640px; }
+
+.eyebrow {
+  font-family: var(--serif-body);
+  font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold);
+}
+.hero-facial .eyebrow { margin-bottom: 18px; }
+.eyebrow-dark { color: #9a6a1c; margin-bottom: 14px; }
+
+.hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-actions .btn, .btn-hero { margin-top: 0; }
+.btn-ghost {
+  background: transparent; color: #fefefe; border: 1px solid rgba(255, 255, 255, .7);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, .12); filter: none; }
+
+/* ---------- Seções ---------- */
+.facial-section { padding: 100px 0; }
+.facial-section h2 { font-size: 44px; }
+.facial-section .section-head h2 { max-width: 720px; }
+
+.treat-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.treat-card {
+  background: #fff; padding: 32px 28px;
+  border: 1px solid rgba(0, 0, 0, .06);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.bg-peach .treat-card { background: var(--cream); border-color: transparent; }
+.treat-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .25); }
+.treat-tag {
+  display: inline-block; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: #7a5a1e; background: rgba(254, 184, 84, .25); padding: 5px 10px;
+}
+.treat-card h3 { margin-top: 18px; font-size: 24px; }
+.treat-card p { margin-top: 12px; font-size: 16px; line-height: 1.65; }
+
+/* ---------- Odontologia estética ---------- */
+.split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+.split p { margin-top: 20px; }
+.split .btn { margin-top: 32px; }
+.check-list { list-style: none; background: var(--peach); padding: 36px 34px; display: grid; gap: 18px; }
+.check-list li { position: relative; padding-left: 34px; font-size: 17px; }
+.check-list li::before {
+  content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* ---------- Plano Bradesco ---------- */
+.plan-band { padding: 0 0 100px; }
+.plan-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  border: 1px solid rgba(0, 0, 0, .12); padding: 40px 44px; background: #fff;
+}
+.plan-inner h2 { font-size: 32px; }
+.plan-inner p { margin-top: 12px; max-width: 720px; }
+.plan-inner .btn { margin-top: 0; flex: none; }
+
+/* ---------- FAQ ---------- */
+.faq-wrap { max-width: 860px; }
+.faq { margin-top: 40px; border-top: 1px solid rgba(0, 0, 0, .15); }
+.faq details { border-bottom: 1px solid rgba(0, 0, 0, .15); padding: 22px 4px; }
+.faq summary {
+  cursor: pointer; list-style: none; font-family: var(--serif-display); font-size: 21px; font-weight: 500;
+  display: flex; justify-content: space-between; gap: 20px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 26px; line-height: 1; color: #9a6a1c; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin-top: 12px; }
+
+/* ---------- CTA ---------- */
+.cta-box {
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  background: var(--ink); color: #fefefe; padding: 56px 56px;
+}
+.cta-box h2 { font-size: 36px; }
+.cta-box p { margin-top: 12px; opacity: .85; max-width: 620px; }
+.cta-box .btn { margin-top: 0; flex: none; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1100px) {
+  .treat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 1024px) {
+  .facial-section h2 { font-size: 36px; }
+  .split { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 767px) {
+  .hero-facial { min-height: 100svh; }
+  .facial-section { padding: 72px 0; }
+  .plan-band { padding: 0 0 72px; }
+  .facial-section h2 { font-size: 30px; }
+  .treat-grid { grid-template-columns: 1fr; gap: 18px; margin-top: 40px; }
+  .plan-inner, .cta-box { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+  .cta-box h2 { font-size: 28px; }
+  .faq summary { font-size: 18px; }
+}
