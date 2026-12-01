@@ -79,11 +79,7 @@ window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 
 if (GADS_ID) {
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GADS_ID;
-  document.head.appendChild(s);
-  gtag("js", new Date());
+  // A tag do Google (GTM-KSLND3LP) é carregada no <head> do index.html.
   gtag("config", GADS_ID);
   if (GA4_ID) gtag("config", GA4_ID);
 
