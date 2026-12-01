@@ -62,3 +62,34 @@ document.addEventListener("DOMContentLoaded", () => {
     items.forEach((el) => el.classList.add("visible"));
   }
 });
+
+/* ==========================================================
+   Google Ads — rastreamento de conversões
+   Preencha os 3 valores abaixo com os dados da conta da clínica.
+   Enquanto GADS_ID estiver vazio, nada é carregado.
+   ========================================================== */
+const GADS_ID = "AW-18573085101";
+const CONV_WHATSAPP = "oagoCKKw08IdEK2Tq5hF"; // conversão "Clique no WhatsApp"
+const CONV_TELEFONE = "knH0CKWw08IdEK2Tq5hF"; // conversão "Clique no telefone"
+
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+
+if (GADS_ID) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GADS_ID;
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", GADS_ID);
+
+  const conversao = (rotulo) => {
+    if (rotulo) gtag("event", "conversion", { send_to: GADS_ID + "/" + rotulo });
+  };
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (!link) return;
+    if (link.hasAttribute("data-whatsapp") || link.href.includes("wa.me/")) conversao(CONV_WHATSAPP);
+    else if (link.href.startsWith("tel:")) conversao(CONV_TELEFONE);
+  });
+}
