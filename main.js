@@ -72,6 +72,8 @@ const GADS_ID = "AW-18573085101";
 const CONV_WHATSAPP = "oagoCKKw08IdEK2Tq5hF"; // conversão "Clique no WhatsApp"
 const CONV_TELEFONE = "knH0CKWw08IdEK2Tq5hF"; // conversão "Clique no telefone"
 const GA4_ID = "G-TTL7SCL54M";   // Google Analytics 4
+const CONV_LIGACAO = "-DCeCMiq28IdEK2Tq5hF"; // conversão "Ligação ((61) 99808-0308)"
+const TELEFONE_SITE = "(61) 99808-0308";
 
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
@@ -84,6 +86,20 @@ if (GADS_ID) {
   gtag("js", new Date());
   gtag("config", GADS_ID);
   if (GA4_ID) gtag("config", GA4_ID);
+
+  // Ligações vindas do site: para quem chegou por um anúncio, o Google troca o
+  // número exibido por um número de encaminhamento e conta a ligação.
+  if (CONV_LIGACAO) {
+    gtag("config", GADS_ID + "/" + CONV_LIGACAO, { phone_conversion_number: TELEFONE_SITE });
+    const trocarLinks = (formatado, numero) => {
+      document.querySelectorAll('a[href^="tel:"]').forEach((a) => { a.href = "tel:" + numero; });
+    };
+    const aguardarGoogle = (tentativa = 0) => {
+      if (window._googWcmGet) window._googWcmGet(trocarLinks, TELEFONE_SITE);
+      else if (tentativa < 20) setTimeout(() => aguardarGoogle(tentativa + 1), 500);
+    };
+    aguardarGoogle();
+  }
 
   const conversao = (rotulo) => {
     if (rotulo) gtag("event", "conversion", { send_to: GADS_ID + "/" + rotulo });
